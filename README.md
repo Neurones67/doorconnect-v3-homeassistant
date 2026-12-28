@@ -321,8 +321,11 @@ DoorConnect account).
 ## Development
 
 ```bash
-pip install pytest-homeassistant-custom-component   # pick the version matching your HA
-pytest -p no:sugar                                  # tests with a simulated device and cloud
+pip install -r requirements_test.txt
+# Align every dependency with the versions Home Assistant ships
+ha_dir=$(python -c "import homeassistant, os; print(os.path.dirname(homeassistant.__file__))")
+pip install -c "$ha_dir/package_constraints.txt" -r requirements_test.txt av PyTurboJPEG numpy
+pytest -p no:sugar   # tests with a simulated device and cloud
 ```
 
 `local.py`, `media.py` and `cloud.py` do not import Home Assistant: they can be tested on their

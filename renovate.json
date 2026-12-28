@@ -9,7 +9,7 @@
     },
     {
       "description": "The test harness pins Home Assistant and its numpy/av/turbojpeg versions: one PR at a time.",
-      "matchPackageNames": ["pytest-homeassistant-custom-component"],
+      "matchPackageNames": ["pytest-homeassistant"],
       "groupName": "Home Assistant test harness"
     }
   ]

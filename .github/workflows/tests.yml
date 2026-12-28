@@ -20,8 +20,8 @@ jobs:
       - name: Python dependencies
         run: |
           pip install -r requirements_test.txt
-          # Same versions as Home Assistant itself (stream/camera components).
+          # Same versions as Home Assistant itself, transitive dependencies included.
           ha_dir=$(python -c "import homeassistant, os; print(os.path.dirname(homeassistant.__file__))")
-          pip install -c "$ha_dir/package_constraints.txt" av PyTurboJPEG numpy
+          pip install -c "$ha_dir/package_constraints.txt" -r requirements_test.txt av PyTurboJPEG numpy
       - name: Run tests
         run: pytest -p no:sugar -v
